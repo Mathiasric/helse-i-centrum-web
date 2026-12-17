@@ -10,7 +10,7 @@ export function ClinicSection() {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 lg:items-start">
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl sm:aspect-[4/3] lg:max-h-[450px]">
             <Image
-              src="/content/image/venterom_v2.png"
+              src="/content/image/venterom_v3.webp"
               alt="Venterom og resepsjon hos Helse i Centrum i Bergen"
               fill
               className="object-cover"

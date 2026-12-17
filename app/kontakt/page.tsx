@@ -86,7 +86,10 @@ export default function KontaktPage() {
                 Ønsker du å bestille time? Skriv det i meldingen og oppgi fødselsdato og telefon.
               </p>
               <div className="mt-6">
-                <ContactForm therapists={therapists} />
+                <ContactForm
+                  therapists={therapists}
+                  phone={{ display: clinic.contact.phoneDisplay, e164: clinic.contact.phoneE164 }}
+                />
                 <p className="mt-4 text-xs leading-relaxed text-gray-500">
                   Vi bruker opplysningene dine kun for å svare på henvendelsen.
                 </p>

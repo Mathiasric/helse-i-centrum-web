@@ -229,7 +229,7 @@ export function TherapistPageCard({ therapist }: TherapistPageCardProps) {
           </div>
         </div>
         <div className="flex flex-1 flex-col p-3 pt-2 md:p-4 sm:p-5">
-          <h3 className="text-lg font-bold text-gray-900">{therapist.name}</h3>
+          <h2 className="text-lg font-bold text-gray-900">{therapist.name}</h2>
           <p className="mt-0.5 whitespace-pre-line text-sm text-primary-600">{therapist.role}</p>
           <p className="mt-2 text-sm text-gray-600 line-clamp-3">{teaser}</p>
 

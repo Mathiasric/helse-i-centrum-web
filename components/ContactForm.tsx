@@ -8,10 +8,11 @@ const focusRing =
 type FormState = "idle" | "submitting" | "success" | "error";
 
 interface ContactFormProps {
+  phone: { display: string; e164: string };
   therapists?: { id: string; name: string }[];
 }
 
-export function ContactForm({ therapists = [] }: ContactFormProps) {
+export function ContactForm({ phone, therapists = [] }: ContactFormProps) {
   const [formState, setFormState] = useState<FormState>("idle");
   const formRef = useRef<HTMLFormElement>(null);
   const therapistRef = useRef<HTMLSelectElement>(null);
@@ -40,7 +41,7 @@ export function ContactForm({ therapists = [] }: ContactFormProps) {
 
     const name = String(formData.get("name") ?? "");
     const email = String(formData.get("email") ?? "");
-    const phone = String(formData.get("phone") ?? "");
+    const phoneValue = String(formData.get("phone") ?? "");
     const fodselsdato = String(formData.get("fodselsdato") ?? "");
     const therapist = String(formData.get("therapist") ?? "");
     const message = String(formData.get("message") ?? "");
@@ -57,7 +58,7 @@ export function ContactForm({ therapists = [] }: ContactFormProps) {
         fetch("/.netlify/functions/send-form-email", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, phone, fodselsdato, therapist, message, "bot-field": botField }),
+          body: JSON.stringify({ name, email, phone: phoneValue, fodselsdato, therapist, message, "bot-field": botField }),
         }),
       ]);
 
@@ -79,7 +80,7 @@ export function ContactForm({ therapists = [] }: ContactFormProps) {
   if (formState === "success") {
     return (
       <div className="space-y-4">
-        <div className="rounded-lg bg-primary-50 p-4">
+        <div role="status" className="rounded-lg bg-primary-50 p-4">
           <p className="text-base font-medium text-primary-800">
             Takk! Vi har mottatt henvendelsen din.
           </p>
@@ -208,7 +209,10 @@ export function ContactForm({ therapists = [] }: ContactFormProps) {
         />
       </div>
       {formState === "error" && (
-        <p className="text-sm font-medium text-red-600">Noe gikk galt. Prøv igjen.</p>
+        <p role="alert" className="text-sm font-medium text-red-600">
+          Noe gikk galt. Prøv igjen, eller ring oss på{" "}
+          <a href={`tel:${phone.e164}`} className={`underline ${focusRing}`}>{phone.display}</a>.
+        </p>
       )}
       <button
         type="submit"

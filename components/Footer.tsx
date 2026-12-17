@@ -99,7 +99,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-slate-700/60 pt-6">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             © {year} {clinic.name} – {clinic.location.city}
           </p>
         </div>

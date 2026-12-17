@@ -66,8 +66,8 @@ export interface Therapist {
 
 const therapistImageMap: Record<string, string> = {
   "eirik-berge": "/content/image/terapeut_eirik.webp",
-  "kjartan-vibe-fersum": "/content/image/terapeut_kjartan.webp",
-  "anine-vibe-simonsen": "/content/image/terapeut_anine.webp",
+  "kjartan-vibe-fersum": "/content/image/terapeut_kjartan_v4.webp",
+  "anine-vibe-simonsen": "/content/image/terapeut_anine_v2.webp",
 };
 
 const therapistImagePosition: Record<string, string> = {
