@@ -65,16 +65,12 @@ export interface Therapist {
 }
 
 const therapistImageMap: Record<string, string> = {
-  "magnus-richardsen": "/content/image/terapeut_magnus.webp",
-  "marcus-smavik-dasa": "/content/image/terapeut_marcus.webp",
   "eirik-berge": "/content/image/terapeut_eirik.webp",
   "kjartan-vibe-fersum": "/content/image/terapeut_kjartan.webp",
   "anine-vibe-simonsen": "/content/image/terapeut_anine.webp",
 };
 
 const therapistImagePosition: Record<string, string> = {
-  "magnus-richardsen": "center 35%",
-  "marcus-smavik-dasa": "center 30%",
   "eirik-berge": "center",
   "kjartan-vibe-fersum": "center 25%",
   "anine-vibe-simonsen": "center 40%",

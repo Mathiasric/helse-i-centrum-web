@@ -10,14 +10,14 @@ const SITE_URL = "https://hicbergen.no";
 export const metadata: Metadata = {
   title: "Terapeuter – Fysioterapi i Bergen sentrum",
   description:
-    "Se våre terapeuter i Bergen sentrum. Finn riktig behandler og bestill time online via Physica.",
+    "Se våre terapeuter i Bergen sentrum. Finn riktig behandler og ta kontakt for time på telefon eller via skjema.",
   alternates: {
     canonical: "https://hicbergen.no/terapeuter",
   },
   openGraph: {
     title: "Terapeuter | Fysioterapi i Bergen sentrum | Helse i Centrum",
     description:
-      "Se våre terapeuter i Bergen sentrum. Finn riktig behandler og bestill time online via Physica.",
+      "Se våre terapeuter i Bergen sentrum. Finn riktig behandler og ta kontakt for time på telefon eller via skjema.",
     url: "https://hicbergen.no/terapeuter",
     siteName: "Helse i Centrum",
     type: "website",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Terapeuter | Fysioterapi i Bergen sentrum | Helse i Centrum",
-    description: "Se våre terapeuter i Bergen sentrum. Bestill time online via Physica.",
+    description: "Se våre terapeuter i Bergen sentrum. Ta kontakt for time på telefon eller via skjema.",
   },
 };
 

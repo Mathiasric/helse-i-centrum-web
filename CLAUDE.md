@@ -55,7 +55,7 @@ components/             # Flat directory, one file per component
   MobileNavDrawer.tsx    # Mobile nav drawer
 content/
   clinic.json           # Clinic data (name, address, phone, services, hours)
-  therapist.json        # 5 therapist profiles (id, role, education, focusAreas, bookingUrl)
+  therapist.json        # 3 therapist profiles (id, role, education, focusAreas, bookingUrl)
   image/                # Source images (synced to public/ at build)
   favicon/              # Favicon assets
 lib/
@@ -87,8 +87,6 @@ scripts/
 
 | Name | Role | Booking |
 |------|------|---------|
-| Magnus Richardsen | Fysioterapeut i spesialisering | Aspit online |
-| Marcus Småvik Dasa | Fysioterapeut i spesialisering | Aspit online |
 | Eirik Hammer Østvold | Manuellterapeut | Phone only |
 | Kjartan Vibe Fersum | Manuellterapeut | Phone only |
 | Anine Vibe Simonsen | Manuellterapeut | Phone only |
