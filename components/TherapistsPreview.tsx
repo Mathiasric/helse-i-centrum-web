@@ -20,15 +20,15 @@ export function TherapistsPreview() {
         >
           Se terapeuter →
         </Link>
-        <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-6 sm:items-stretch">
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-6 md:items-stretch">
           {therapists.map((therapist, index) => (
             <div
               key={therapist.id}
               className={
                 [
-                  "w-full min-w-0 lg:col-span-2",
-                  therapists.length === 5 && index === 3 ? "lg:col-start-2" : "",
-                  therapists.length === 5 && index === 4 ? "lg:col-start-4" : "",
+                  "w-full min-w-0 md:col-span-2",
+                  therapists.length === 5 && index === 3 ? "md:col-start-2" : "",
+                  therapists.length === 5 && index === 4 ? "md:col-start-4" : "",
                 ]
                   .filter(Boolean)
                   .join(" ")

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-md";
@@ -8,12 +8,20 @@ const focusRing =
 type FormState = "idle" | "submitting" | "success" | "error";
 
 interface ContactFormProps {
-  therapistNames?: string[];
+  therapists?: { id: string; name: string }[];
 }
 
-export function ContactForm({ therapistNames = [] }: ContactFormProps) {
+export function ContactForm({ therapists = [] }: ContactFormProps) {
   const [formState, setFormState] = useState<FormState>("idle");
   const formRef = useRef<HTMLFormElement>(null);
+  const therapistRef = useRef<HTMLSelectElement>(null);
+
+  // Therapist cards link here with ?terapeut=<id>; preselect that therapist.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("terapeut");
+    const match = therapists.find((t) => t.id === id);
+    if (match && therapistRef.current) therapistRef.current.value = match.name;
+  }, [therapists]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -166,20 +174,21 @@ export function ContactForm({ therapistNames = [] }: ContactFormProps) {
           className={`mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-primary-500 focus:ring-primary-500 sm:text-sm disabled:opacity-60 ${focusRing}`}
         />
       </div>
-      {therapistNames.length > 0 && (
+      {therapists.length > 0 && (
         <div>
           <label htmlFor="contact-therapist" className="block text-sm font-medium text-gray-900">
             Ønsket terapeut
           </label>
           <select
             id="contact-therapist"
+            ref={therapistRef}
             name="therapist"
             disabled={formState === "submitting"}
             className={`mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:border-primary-500 focus:ring-primary-500 sm:text-sm disabled:opacity-60 ${focusRing}`}
           >
             <option value="">Ingen preferanse</option>
-            {therapistNames.map((name) => (
-              <option key={name} value={name}>{name}</option>
+            {therapists.map(({ id, name }) => (
+              <option key={id} value={name}>{name}</option>
             ))}
           </select>
         </div>

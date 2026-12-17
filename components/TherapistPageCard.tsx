@@ -233,7 +233,7 @@ export function TherapistPageCard({ therapist }: TherapistPageCardProps) {
           <p className="mt-0.5 whitespace-pre-line text-sm text-primary-600">{therapist.role}</p>
           <p className="mt-2 text-sm text-gray-600 line-clamp-3">{teaser}</p>
 
-          <div className="mt-4 mt-auto flex flex-col gap-2">
+          <div className="mt-auto flex flex-col gap-2 pt-4">
             {hasBooking ? (
               <div className="flex items-center gap-2">
                 <a
@@ -263,7 +263,7 @@ export function TherapistPageCard({ therapist }: TherapistPageCardProps) {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className={`mt-1 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700 ${focusRing} py-1`}
+              className={`mt-1 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700 ${focusRing} py-2`}
             >
               Les mer
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>

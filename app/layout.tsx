@@ -32,11 +32,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="nb">
-      <body className="min-h-screen bg-white text-gray-900 antialiased">
+      <body className="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
         <ClinicSchema />
         <SiteNavigationSchema />
         <Header />
-        <main>{children}</main>
+        <main className="w-full flex-1">{children}</main>
         <Footer />
       </body>
     </html>

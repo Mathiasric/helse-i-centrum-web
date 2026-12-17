@@ -21,7 +21,7 @@ export function ContactSection() {
             <address className="not-italic">
               {/* Adresse + åpningstider */}
               <div className="space-y-0.5">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400">Adresse · Åpningstider</p>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-gray-600">Adresse · Åpningstider</p>
                 <p className="text-[13px] leading-snug text-gray-900">
                   {addressLine1}
                   <br />
@@ -33,10 +33,10 @@ export function ContactSection() {
               </div>
               {/* Telefon */}
               <div className="mt-2 space-y-0.5">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400">Telefon</p>
+                <p className="text-[11px] font-medium uppercase tracking-wider text-gray-600">Telefon</p>
                 <a
                   href={phoneHref}
-                  className={`block text-[13px] font-medium text-primary-600 underline underline-offset-2 hover:text-primary-700 ${focusRing}`}
+                  className={`block w-fit py-1.5 text-[13px] font-medium text-primary-600 underline underline-offset-2 hover:text-primary-700 ${focusRing}`}
                 >
                   {clinic.contact.phoneDisplay}
                 </a>
@@ -44,10 +44,10 @@ export function ContactSection() {
               {/* E-post */}
               {clinic.contact.email && (
                 <div className="mt-2 space-y-0.5">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400">E-post</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-gray-600">E-post</p>
                   <a
                     href={`mailto:${clinic.contact.email}`}
-                    className={`block text-[13px] font-medium text-primary-600 underline underline-offset-2 hover:text-primary-700 ${focusRing}`}
+                    className={`block w-fit py-1.5 text-[13px] font-medium text-primary-600 underline underline-offset-2 hover:text-primary-700 ${focusRing}`}
                   >
                     {clinic.contact.email}
                   </a>
@@ -56,7 +56,7 @@ export function ContactSection() {
               {/* Adkomst – én linje med punktum; "Se veibeskrivelse" er lenke til Google Maps Directions */}
               {clinic.adkomst && clinic.adkomst.length > 0 && (
                 <div className="mt-2 space-y-0.5">
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400">Adkomst</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-gray-600">Adkomst</p>
                   <p className="text-[13px] leading-snug text-gray-700">
                     {clinic.adkomst
                       .filter((item) => item !== "Enkel adkomst")

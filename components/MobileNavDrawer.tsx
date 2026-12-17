@@ -51,8 +51,8 @@ export function MobileNavDrawer({ open, onClose, onRequestBooking }: MobileNavDr
 
   return (
     <div
-      className={`fixed inset-0 z-50 lg:hidden ${
-        open ? "pointer-events-auto" : "pointer-events-none"
+      className={`fixed inset-0 z-50 transition-[visibility] duration-300 lg:hidden ${
+        open ? "visible pointer-events-auto" : "invisible pointer-events-none"
       }`}
       aria-modal="true"
       aria-label="Meny"

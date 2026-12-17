@@ -72,15 +72,15 @@ export default function TherapistsPage() {
             på telefon eller via skjema.
           </p>
         )}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-6">
           {therapists.map((therapist, index) => (
             <div
               key={therapist.id}
               className={
                 [
-                  "w-full min-w-0 lg:col-span-2",
-                  therapists.length === 5 && index === 3 ? "lg:col-start-2 lg:mr-[2.5rem]" : "",
-                  therapists.length === 5 && index === 4 ? "lg:col-start-4 lg:ml-[2.5rem]" : "",
+                  "w-full min-w-0 md:col-span-2",
+                  therapists.length === 5 && index === 3 ? "md:col-start-2 lg:mr-[2.5rem]" : "",
+                  therapists.length === 5 && index === 4 ? "md:col-start-4 lg:ml-[2.5rem]" : "",
                 ]
                   .filter(Boolean)
                   .join(" ")

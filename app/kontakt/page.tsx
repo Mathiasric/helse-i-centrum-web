@@ -6,7 +6,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { BreadcrumbSchema } from "@/components/ClinicSchema";
 
 const clinic = getClinic();
-const therapistNames = getTherapists().map((t) => t.name);
+const therapists = getTherapists().map(({ id, name }) => ({ id, name }));
 
 const SITE_URL = "https://hicbergen.no";
 
@@ -86,7 +86,7 @@ export default function KontaktPage() {
                 Ønsker du å bestille time? Skriv det i meldingen og oppgi fødselsdato og telefon.
               </p>
               <div className="mt-6">
-                <ContactForm therapistNames={therapistNames} />
+                <ContactForm therapists={therapists} />
                 <p className="mt-4 text-xs leading-relaxed text-gray-500">
                   Vi bruker opplysningene dine kun for å svare på henvendelsen.
                 </p>
