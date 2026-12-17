@@ -88,7 +88,7 @@ export function MobileNavDrawer({ open, onClose, onRequestBooking }: MobileNavDr
 
         <div className="px-6 py-6 space-y-6">
           {/* Bestill time – øverst, kompakt CTA */}
-          {onRequestBooking && (
+          {onRequestBooking ? (
             <button
               type="button"
               onClick={() => {
@@ -99,6 +99,14 @@ export function MobileNavDrawer({ open, onClose, onRequestBooking }: MobileNavDr
             >
               Bestill time
             </button>
+          ) : (
+            <Link
+              href="/terapeuter"
+              onClick={onClose}
+              className={`block w-full rounded-lg bg-primary-700 py-3 text-center text-base font-semibold text-white transition hover:bg-primary-800 ${focusRing}`}
+            >
+              Bestill time
+            </Link>
           )}
 
           {/* Nav links – stram og ryddig */}

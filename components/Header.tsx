@@ -4,12 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { getClinic, getTherapists } from "@/lib/content";
+import { getTherapists } from "@/lib/content";
 import { BookingButton } from "./BookingButton";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 import { BookingSheet } from "./BookingSheet";
 
-const clinic = getClinic();
 const therapists = getTherapists();
 const hasBookingUrls = therapists.some((t) => t.bookingUrl);
 
@@ -89,12 +88,12 @@ export function Header() {
                   </div>
                 </>
               ) : (
-                <a
-                  href={`tel:${clinic.contact.phoneE164}`}
-                  className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-primary-700 ${focusRing}`}
+                <Link
+                  href="/terapeuter"
+                  className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-primary-700 md:px-4 md:py-2 ${focusRing}`}
                 >
                   Bestill time
-                </a>
+                </Link>
               )}
 
               <button

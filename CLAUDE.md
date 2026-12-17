@@ -95,9 +95,8 @@ scripts/
 
 - External booking via Aspit (`helse.aspit.no`), URLs per-therapist in `therapist.json`.
 - Header CTA logic:
-  - 3+ therapists with booking → links to `/terapeuter`
-  - 1–2 with booking → dropdown or direct link
-  - 0 with booking → phone link
+  - 1+ therapists with booking → menu listing every therapist
+  - 0 with booking → links to `/terapeuter`
 - BookingButton (desktop dropdown) and BookingSheet (mobile bottom sheet).
 
 ## Color system
